@@ -1,0 +1,52 @@
+[gd_scene load_steps=3 format=3 uid="uid://br41c7sgv4w1n"]
+
+[ext_resource type="PackedScene" uid="uid://dsga0paqipmmb" path="res://scenes/character.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://cpkqmxhvjaksl" path="res://scenes/generators/qte.tscn" id="2_yqjtg"]
+
+[node name="game" type="Node2D"]
+
+[node name="map" type="Node2D" parent="."]
+
+[node name="tempgrass" type="ColorRect" parent="map"]
+offset_left = -1475.0
+offset_top = -2119.0
+offset_right = 1658.0
+offset_bottom = 1951.0
+color = Color(0.4, 0.729412, 0.301961, 1)
+
+[node name="path" type="ColorRect" parent="map"]
+offset_left = -164.0
+offset_top = -2114.0
+offset_right = 128.0
+offset_bottom = 1956.0
+color = Color(0.620861, 0.585575, 0.543621, 1)
+
+[node name="character" parent="." instance=ExtResource("1_uwrxv")]
+position = Vector2(4, 4)
+metadata/canmove = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.605275, 0.605274, 0.605274, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="minigame" type="Node2D" parent="CanvasLayer"]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/minigame"]
+offset_left = 75.0
+offset_top = 75.0
+offset_right = 1077.0
+offset_bottom = 573.0
+color = Color(0.741385, 0.741385, 0.741385, 1)
+
+[node name="open" type="Node2D" parent="CanvasLayer"]
+
+[node name="Button" type="Button" parent="CanvasLayer/open"]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="mgame" type="Node2D" parent="."]
+
+[node name="Qte" parent="mgame" instance=ExtResource("2_yqjtg")]
+position = Vector2(363, -570)
